@@ -1,8 +1,17 @@
+import { Metadata } from "next";
 import { SectionLabel } from "@/components/SectionLabel";
 import { InquiryForm } from "@/components/InquiryForm";
 
-export const metadata = {
-  title: "Contact — Aspire Proptech",
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Get in touch with Aspire Proptech. Whether you're planning a new project launch or looking to accelerate sales, we'd love to hear from you.",
+  openGraph: {
+    title: "Contact Aspire Proptech",
+    description:
+      "Reach out to discuss your real estate marketing needs. Office in Rajajinagar, Bangalore.",
+    url: "https://aspireprop.com/contact",
+  },
 };
 
 export default function ContactPage() {
@@ -152,35 +161,55 @@ export default function ContactPage() {
                   </address>
                 </div>
               </div>
-            </div>
 
-            {/* Google Maps Placeholder */}
-            <div className="flex flex-col gap-3">
-              <SectionLabel>Find Us</SectionLabel>
-              <div
-                className="w-full aspect-[4/3] bg-sand rounded-sm flex items-center justify-center border border-sand"
-                role="img"
-                aria-label="Map showing Aspire Proptech office location in Rajajinagar, Bangalore"
-              >
-                <div className="flex flex-col items-center gap-3 text-muted/50">
+              {/* Office Hours */}
+              <div className="flex items-start gap-4">
+                <div
+                  className="w-10 h-10 rounded-sm bg-gold/10 flex items-center justify-center flex-shrink-0"
+                  aria-hidden="true"
+                >
                   <svg
-                    className="w-10 h-10"
+                    className="w-5 h-5 text-gold"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    aria-hidden="true"
                   >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={1.5}
-                      d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"
+                      d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                   </svg>
-                  <span className="text-sm font-medium">
-                    Google Maps Embed
-                  </span>
                 </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-sm font-medium text-charcoal">
+                    Office Hours
+                  </span>
+                  <p className="text-muted text-base leading-relaxed">
+                    Mon – Sat: 9:30 AM – 6:30 PM
+                    <br />
+                    Sunday: Closed
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Google Maps Embed */}
+            <div className="flex flex-col gap-3">
+              <SectionLabel>Find Us</SectionLabel>
+              <div className="w-full aspect-[4/3] rounded-sm overflow-hidden border border-sand">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.5!2d77.5527!3d12.9906!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3d9d7c4e1f7b%3A0x1!2sBrigade%20Gateway%2C%20Rajajinagar%2C%20Bangalore!5e0!3m2!1sen!2sin!4v1"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Aspire Proptech office location - Brigade Gateway, Rajajinagar, Bangalore"
+                  className="w-full h-full"
+                />
               </div>
             </div>
           </div>

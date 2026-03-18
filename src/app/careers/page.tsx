@@ -1,8 +1,17 @@
-import Link from "next/link";
+import { Metadata } from "next";
 import { SectionLabel } from "@/components/SectionLabel";
+import { CareerForm } from "@/components/CareerForm";
 
-export const metadata = {
-  title: "Careers — Aspire Proptech",
+export const metadata: Metadata = {
+  title: "Careers",
+  description:
+    "Join Aspire Proptech — Bangalore's most results-driven real estate marketing team. View open positions and apply today.",
+  openGraph: {
+    title: "Careers at Aspire Proptech",
+    description:
+      "We're building the most results-driven real estate marketing team in Bangalore. View open roles.",
+    url: "https://aspireprop.com/careers",
+  },
 };
 
 const openRoles = [
@@ -184,7 +193,7 @@ export default function CareersPage() {
                 </div>
                 <div className="flex-shrink-0">
                   <a
-                    href={`mailto:careers@aspireproptech.com?subject=Application: ${role.title}`}
+                    href="#apply"
                     className="inline-flex items-center justify-center px-7 py-3.5 bg-gold rounded-sm text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold/90 transition-colors"
                     aria-label={`Apply now for ${role.title} position`}
                   >
@@ -197,25 +206,25 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Application CTA */}
-      <section className="bg-navy px-6 py-16 md:px-20 md:py-24">
-        <div className="max-w-[800px] mx-auto flex flex-col items-center gap-6 md:gap-8 text-center">
-          <SectionLabel>Don&apos;t See Your Role?</SectionLabel>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-            We&apos;re always looking for exceptional talent.
-          </h2>
-          <p className="text-base md:text-lg text-white/50 leading-relaxed max-w-[560px]">
-            If you&apos;re passionate about real estate marketing and believe
-            you can add value to our team, send us your resume and a brief
-            note about why you&apos;d be a great fit.
-          </p>
-          <a
-            href="mailto:careers@aspireproptech.com?subject=General Application"
-            className="flex items-center justify-center px-9 py-4 bg-gold rounded-sm text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold/90 transition-colors mt-2"
-            aria-label="Send your resume via email"
-          >
-            Send Your Resume
-          </a>
+      {/* Application Form */}
+      <section
+        id="apply"
+        className="bg-navy px-6 py-16 md:px-20 md:py-24 scroll-mt-20"
+        aria-label="Application form"
+      >
+        <div className="max-w-[800px] mx-auto flex flex-col items-center gap-8">
+          <div className="text-center flex flex-col gap-4">
+            <SectionLabel>Apply Now</SectionLabel>
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
+              Submit Your Application
+            </h2>
+            <p className="text-base md:text-lg text-white/50 leading-relaxed max-w-[560px] mx-auto">
+              Whether you see an open role that fits or want to send a general
+              application, we&apos;d love to hear from you.
+            </p>
+          </div>
+
+          <CareerForm positions={openRoles.map((r) => r.title)} />
         </div>
       </section>
     </>

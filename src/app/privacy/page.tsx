@@ -1,7 +1,13 @@
+import { Metadata } from "next";
 import { SectionLabel } from "@/components/SectionLabel";
 
-export const metadata = {
-  title: "Privacy Policy — Aspire Proptech",
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Aspire Proptech's privacy policy — how we collect, use, and protect your information.",
+  robots: {
+    index: false,
+  },
 };
 
 const sections = [

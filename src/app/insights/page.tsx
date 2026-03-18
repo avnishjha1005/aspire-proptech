@@ -1,8 +1,18 @@
+import { Metadata } from "next";
 import Link from "next/link";
 import { SectionLabel } from "@/components/SectionLabel";
+import { posts, categoryColors } from "@/data/posts";
 
-export const metadata = {
-  title: "Insights — Aspire Proptech",
+export const metadata: Metadata = {
+  title: "Insights",
+  description:
+    "Market intelligence, strategy frameworks, and on-the-ground perspectives from Bangalore's real estate marketing specialists.",
+  openGraph: {
+    title: "Insights — Aspire Proptech",
+    description:
+      "Real estate marketing insights, market analysis, and developer strategies from the Aspire team.",
+    url: "https://aspireprop.com/insights",
+  },
 };
 
 const categories = [
@@ -11,64 +21,6 @@ const categories = [
   "Infrastructure",
   "Marketing Tips",
 ] as const;
-
-const posts = [
-  {
-    title: "Why North Bangalore Is the Next Real Estate Hotspot",
-    date: "March 12, 2026",
-    category: "Market Analysis" as const,
-    excerpt:
-      "With the airport expansion and new metro connectivity, North Bangalore is seeing unprecedented demand. Here's what developers need to know about pricing, buyer demographics, and launch timing.",
-    slug: "north-bangalore-hotspot",
-  },
-  {
-    title: "5 Pricing Strategies That Accelerate Project Absorption",
-    date: "February 28, 2026",
-    category: "Developer Strategy" as const,
-    excerpt:
-      "From early-bird incentives to dynamic pricing models, we break down the strategies top developers use to achieve 80%+ sell-through within the first quarter of launch.",
-    slug: "pricing-strategies-absorption",
-  },
-  {
-    title: "How the Peripheral Ring Road Will Reshape Bangalore's Realty Map",
-    date: "February 15, 2026",
-    category: "Infrastructure" as const,
-    excerpt:
-      "The upcoming PRR is set to unlock massive land parcels and improve connectivity across Bangalore's growth corridors. A deep dive into what this means for project planning.",
-    slug: "peripheral-ring-road-impact",
-  },
-  {
-    title: "Digital Marketing Playbook for Project Launches in 2026",
-    date: "January 30, 2026",
-    category: "Marketing Tips" as const,
-    excerpt:
-      "From Meta lead ads to Google Performance Max, the channels and creative formats that are delivering the best cost-per-qualified-lead for residential projects right now.",
-    slug: "digital-marketing-playbook-2026",
-  },
-  {
-    title: "Understanding Bangalore's Micro-Market Dynamics",
-    date: "January 18, 2026",
-    category: "Market Analysis" as const,
-    excerpt:
-      "Every 5-kilometre radius in Bangalore tells a different story. We analyse absorption rates, price trends, and buyer profiles across 12 key micro-markets.",
-    slug: "micro-market-dynamics",
-  },
-  {
-    title: "Building a Brand Identity That Commands Premium Pricing",
-    date: "January 5, 2026",
-    category: "Developer Strategy" as const,
-    excerpt:
-      "Why the best developers invest in brand before they invest in media — and how a strong identity can add 10-15% to your per-square-foot realization.",
-    slug: "brand-identity-premium-pricing",
-  },
-];
-
-const categoryColors: Record<string, string> = {
-  "Market Analysis": "bg-gold/15 text-gold",
-  "Developer Strategy": "bg-navy/10 text-navy",
-  Infrastructure: "bg-muted/15 text-charcoal",
-  "Marketing Tips": "bg-gold/10 text-gold",
-};
 
 export default function InsightsPage() {
   return (
@@ -110,59 +62,22 @@ export default function InsightsPage() {
             role="list"
             aria-label="Blog posts"
           >
-            {posts.map((post) => (
-              <article
-                key={post.slug}
-                role="listitem"
-                className="group flex flex-col bg-white rounded-sm border border-sand hover:border-gold/40 transition-colors overflow-hidden"
-              >
-                {/* Image Placeholder */}
-                <div className="w-full aspect-[16/10] bg-sand flex items-center justify-center">
-                  <svg
-                    className="w-10 h-10 text-muted/30"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.41a2.25 2.25 0 013.182 0l2.909 2.91m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"
-                    />
-                  </svg>
-                </div>
+            {posts.map((post) => {
+              const formattedDate = new Date(post.date).toLocaleDateString(
+                "en-IN",
+                { year: "numeric", month: "long", day: "numeric" }
+              );
 
-                {/* Content */}
-                <div className="flex flex-col gap-3 p-6 md:p-7 flex-1">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`px-3 py-1 text-[10px] font-semibold tracking-wider uppercase rounded-sm ${categoryColors[post.category]}`}
-                    >
-                      {post.category}
-                    </span>
-                    <time
-                      className="text-xs text-muted"
-                      dateTime={post.date}
-                    >
-                      {post.date}
-                    </time>
-                  </div>
-                  <h2 className="font-serif text-lg md:text-xl font-bold text-navy leading-snug group-hover:text-gold transition-colors">
-                    {post.title}
-                  </h2>
-                  <p className="text-muted text-sm leading-relaxed flex-1">
-                    {post.excerpt}
-                  </p>
-                  <Link
-                    href={`/insights/${post.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-gold tracking-wider uppercase mt-2 hover:gap-3 transition-all"
-                    aria-label={`Read more about ${post.title}`}
-                  >
-                    Read More
+              return (
+                <article
+                  key={post.slug}
+                  role="listitem"
+                  className="group flex flex-col bg-white rounded-sm border border-sand hover:border-gold/40 transition-colors overflow-hidden"
+                >
+                  {/* Image Placeholder */}
+                  <div className="w-full aspect-[16/10] bg-sand flex items-center justify-center">
                     <svg
-                      className="w-4 h-4"
+                      className="w-10 h-10 text-muted/30"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -171,14 +86,60 @@ export default function InsightsPage() {
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17 8l4 4m0 0l-4 4m4-4H3"
+                        strokeWidth={1.5}
+                        d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.41a2.25 2.25 0 013.182 0l2.909 2.91m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"
                       />
                     </svg>
-                  </Link>
-                </div>
-              </article>
-            ))}
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex flex-col gap-3 p-6 md:p-7 flex-1">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`px-3 py-1 text-[10px] font-semibold tracking-wider uppercase rounded-sm ${categoryColors[post.category]}`}
+                      >
+                        {post.category}
+                      </span>
+                      <span className="text-xs text-muted">
+                        {post.readingTime}
+                      </span>
+                    </div>
+                    <h2 className="font-serif text-lg md:text-xl font-bold text-navy leading-snug group-hover:text-gold transition-colors">
+                      {post.title}
+                    </h2>
+                    <p className="text-muted text-sm leading-relaxed flex-1">
+                      {post.excerpt}
+                    </p>
+                    <div className="flex items-center justify-between mt-2">
+                      <time className="text-xs text-muted" dateTime={post.date}>
+                        {formattedDate}
+                      </time>
+                      <Link
+                        href={`/insights/${post.slug}`}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-gold tracking-wider uppercase hover:gap-3 transition-all"
+                        aria-label={`Read more about ${post.title}`}
+                      >
+                        Read
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"
+                          />
+                        </svg>
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
