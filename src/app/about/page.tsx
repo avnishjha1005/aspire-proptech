@@ -1,10 +1,17 @@
+import { Metadata } from "next";
 import Link from "next/link";
 import { SectionLabel } from "@/components/SectionLabel";
 
-export const metadata = {
-  title: "About Us — Aspire Proptech",
+export const metadata: Metadata = {
+  title: "About Us",
   description:
     "Learn about Aspire Proptech — Bangalore's trusted real estate sales, marketing, and consulting firm helping developers and landowners build successful projects.",
+  openGraph: {
+    title: "About Aspire Proptech",
+    description:
+      "A real estate sales, marketing, and consulting firm rooted in Bangalore — built to help developers turn vision into velocity.",
+    url: "https://aspireprop.com/about",
+  },
 };
 
 const values = [
